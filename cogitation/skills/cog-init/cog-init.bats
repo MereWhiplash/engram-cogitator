@@ -8,3 +8,11 @@
   [[ "$output" == *"workflow"* ]]
   [[ "$output" == *"customising"* ]]
 }
+
+@test "cog-init offers to enable proofs and scaffolds docs/specs" {
+  run cat cogitation/skills/cog-init/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"proofs"* ]]
+  [[ "$output" == *"docs/specs"* ]]
+  [[ "$output" == *"checkCommand"* ]]
+}

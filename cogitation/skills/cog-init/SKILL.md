@@ -61,6 +61,8 @@ Create standard directories if they don't exist:
 mkdir -p docs/designs docs/plans docs/sketches
 ```
 
+If proofs get enabled in Step 6b, also `mkdir -p docs/specs`.
+
 ## Step 4: Detect Project Stack
 
 Analyze the project to suggest defaults:
@@ -137,6 +139,33 @@ Look for:
 }
 ```
 
+## Step 6b: Formal Proofs (optional)
+
+```json
+{
+  "questions": [{
+    "question": "Use spec-driven formal proofs for provable logic? (off keeps plain TDD)",
+    "header": "Proofs",
+    "options": [
+      { "label": "Off", "description": "Default. TDD for everything" },
+      { "label": "Dafny", "description": "dafny verify" },
+      { "label": "Lean", "description": "lake build" },
+      { "label": "Gobra", "description": "Go verification via Gobra" }
+    ],
+    "multiSelect": false
+  }]
+}
+```
+
+If not Off, ask for the exact `checkCommand` (exit 0 = all proofs accepted),
+then write the `proofs` block to `.cogitation/config.json` (see @config):
+
+```json
+"proofs": { "enabled": true, "tool": "<choice>", "checkCommand": "<cmd>", "specDir": "docs/specs" }
+```
+
+The prover toolchain is the project's responsibility; cogitation installs nothing.
+
 ## Step 7: Store Configuration
 
 Store the project configuration in EC:
@@ -178,6 +207,7 @@ Present what was set up:
 > - Lint: `<command>`
 > - Build: `<command>`
 > - Branches: `<convention>`
+> - Proofs: `<tool>` or off
 >
 > Directories created: `docs/designs/`, `docs/plans/`
 >

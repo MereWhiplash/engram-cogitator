@@ -35,7 +35,8 @@ If EC is down, proceed — the config file is still the source of truth.
 ## Step 1: Listen
 
 The user describes intent in plain language ("TDD is too strict here", "we
-don't do finishing-branch", "make brainstorming advisory"). Restate what you
+don't do finishing-branch", "make brainstorming advisory", "proofs are too
+slow for this module"). Restate what you
 heard as a concrete change: which skill(s), toggled or re-tuned how.
 
 ## Step 2: Map
@@ -56,6 +57,10 @@ differently (different cadence, different areas), never off.
    failure mode the change re-exposes.
 2. **Offer the lighter mechanism first:** `rigidity: advisory` before
    `enabled: false`; narrowing a skill's scope before removing it.
+   For `proving` (serves prove-before-claiming, like `tdd`): `rigidity:
+   advisory` on `proving` first, then `proofs.enabled: false`, which falls back
+   to `tdd` so the value is still served. Never offer to drop the spec guard
+   while proofs stay on: an agent that can edit the spec has proved nothing.
 3. **Yield:** if the user still wants the stronger change, make it — with an
    explicit recorded acknowledgment ("Understood: disabling finishing-branch;
    you accept that merge hygiene is now manual. Reason: <user's words>").

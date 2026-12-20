@@ -15,3 +15,10 @@
   [[ "$output" == *"customized"* ]]            # sets the gate
   [[ "$output" == *"never"* ]]                 # memory never yields
 }
+
+@test "customising treats proving like tdd under prove-before-claiming" {
+  run cat cogitation/skills/customising/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"proving"* ]]
+  [[ "$output" == *"proofs.enabled"* ]]
+}
