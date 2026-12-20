@@ -11,7 +11,7 @@ acknowledgment. One value never yields.
 |---|---|---|
 | continuity-of-memory | **HARD** | `ec_search`/`ec_add` discipline, `remember` |
 | think-before-building | soft | `brainstorming`, `sketching`, `writing-plans` |
-| prove-before-claiming | soft | `tdd`, `verifying`, review ladder |
+| prove-before-claiming | soft | `tdd`, `proving`, `verifying`, review ladder |
 | understand-before-changing | soft | `debugging`, `onboard`, graphify recon |
 | keep-it-simple | soft | YAGNI pushback in `brainstorming`/`writing-plans`, sizing triage |
 | small-incremental-prs | soft | `finishing-branch`, `requesting-review`, sizing triage |
@@ -40,12 +40,15 @@ before dropping design thinking entirely.
 
 ## prove-before-claiming — soft (advocate-then-yield)
 
-**Serves:** `tdd`, `verifying`, the review ladder.
+**Serves:** `tdd`, `proving`, `verifying`, the review ladder.
 **The pitch:** a failing test first means the test can fail — "done" is a
-demonstrated fact, not a feeling. **Weaken it and:** regressions land silently,
+demonstrated fact, not a feeling. Where a proof exists, a checker-accepted
+proof shows the property holds for every input, not just the examples a test
+happened to pick. **Weaken it and:** regressions land silently,
 "it works" means "it compiled," and review becomes archaeology. Lighter
 mechanism first: `rigidity: advisory` (recommended, not mandatory) before
-`enabled: false`.
+`enabled: false`. For proofs, `proofs.enabled: false` falls back to `tdd`; the
+value is still served.
 
 ## understand-before-changing — soft (advocate-then-yield)
 
