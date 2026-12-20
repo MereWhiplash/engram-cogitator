@@ -113,6 +113,9 @@ For each task, follow **@tdd**:
 6. Commit after the task passes
 7. Mark `completed`, then move straight to the next task
 
+Tasks marked `@proving` follow **@proving** instead (STATE → RED → PROVE →
+GREEN → SPEC TESTS → REFACTOR). Never edit an approved spec while executing.
+
 ### Subagent-Driven Execution
 
 Dispatch with this prompt:
@@ -124,6 +127,7 @@ Execute this plan end to end:
 Requirements:
 - EVERY task follows @tdd: write failing test FIRST, then minimal code to pass, then refactor
 - No production code without a failing test — if you can't test it, stop and report
+- Tasks marked @proving follow @proving. Never edit an approved spec; if a clause looks wrong, stop and report
 - Use @verifying before claiming any step complete
 - Commit after each task
 - Execute continuously; stop and report ONLY on a blocker
