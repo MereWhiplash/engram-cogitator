@@ -97,6 +97,11 @@ Test with the smallest possible change. One variable at a time.
 
 ## Phase 4: Fix @tdd
 
+**Proven code?** If the bug is in code with a checker-accepted proof, the
+proof is not wrong: the spec allowed the bad behaviour. That is a **spec gap**.
+Write the failing spec test, propose the clause amendment (spec guard in
+@proving), and re-prove after the user approves it.
+
 ### 1. Write Failing Test
 
 Reproduce the bug in a test first (RED).

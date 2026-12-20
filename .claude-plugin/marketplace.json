@@ -12,14 +12,14 @@
     {
       "name": "cogitation",
       "source": "./cogitation",
-      "description": "Opinionated development workflows powered by EC's persistent memory. Includes TDD, debugging, brainstorming, planning, and more. Requires engram-cogitator MCP server.",
-      "version": "0.7.0",
+      "description": "Opinionated development workflows powered by EC's persistent memory. Includes TDD, spec-driven formal proofs, debugging, brainstorming, planning, and more. Requires engram-cogitator MCP server.",
+      "version": "0.8.0",
       "author": {
         "name": "MereWhiplash"
       },
       "homepage": "https://github.com/MereWhiplash/engram-cogitator",
       "license": "MIT",
-      "keywords": ["memory", "tdd", "debugging", "planning", "workflows", "development"]
+      "keywords": ["memory", "tdd", "proofs", "formal-verification", "debugging", "planning", "workflows", "development"]
     }
   ]
 }

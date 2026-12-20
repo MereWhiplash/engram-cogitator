@@ -63,6 +63,7 @@ Use the project-configured commands:
 | "Build succeeds" | `{build_command}` | `npm run build` |
 | "Types check" | `{lint_command}` | `npx tsc --noEmit` |
 | "Lints clean" | `{lint_command}` | `npm run lint` |
+| "Property holds" | `{checkCommand}` + escape scan (see `@proving`) | none; proofs must be configured |
 
 ## Examples
 
@@ -72,6 +73,7 @@ Use the project-configured commands:
 | "Build succeeds" | Build with exit 0 | Linter passing |
 | "Bug fixed" | Test for the bug passes | "I changed the code" |
 | "Type-safe" | Type-check with no errors | "Looks right" |
+| "Property holds" | Fresh checker exit 0, zero escapes | "Proof looks complete", passing spec tests alone |
 
 ## Forbidden Phrases
 

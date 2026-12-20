@@ -47,6 +47,8 @@ Write `docs/sketches/YYYY-MM-DD-<topic>.md`, capped at **half-page**:
 **What/Why:** 2–3 sentences — the change and what it buys.
 **Approach:** the chosen approach, and the alternative rejected (one line on why).
 **Risks/Edges:** failure modes, empty/error states worth guarding.
+**Spec:** (only if `proofs.enabled`) 1–3 clauses `<topic>#S<n>`, written to
+`docs/specs/<topic>.md` and approved in the confirmation round.
 
 ## Tasks
 - [ ] 1. <first task — becomes a failing test>
@@ -63,7 +65,8 @@ check, not an interview — no question loop. Fold in corrections and go.
 
 ## Step 4: Execute Continuously
 
-Every task follows **@tdd** (red → green → refactor), with **@verifying**
+Every task follows **@tdd** (red → green → refactor), or **@proving** when it
+implements an approved spec clause, with **@verifying**
 before claiming completion and Tier 0 inline self-review at the end — the same
 discipline as `executing-plans`, none of its ceremony. Commit per task; tick
 the checklist as you go.

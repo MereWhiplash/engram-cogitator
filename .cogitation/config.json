@@ -10,5 +10,11 @@
     "enabled": true,
     "strict": true,
     "outDir": "graphify-out"
+  },
+  "proofs": {
+    "enabled": true,
+    "tool": "dafny",
+    "checkCommand": "dafny verify --resource-limit 20e6 proofs/ratelimit/RateLimit.dfy",
+    "specDir": "docs/specs"
   }
 }

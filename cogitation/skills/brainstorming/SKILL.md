@@ -120,6 +120,33 @@ ec_search:
 
 Present in chunks (200–300 words), checking after each. Cover architecture/components, data flow, key implementation details, edge cases/error handling, and security. Backtrack if something doesn't fit.
 
+## Step 5b: Spec Clauses (only if `proofs.enabled`)
+
+Skip unless `.cogitation/config.json` has `proofs.enabled: true`.
+
+For each provable unit in the design (pure logic, not I/O), draft properties
+that must hold **for every input**. Push back on clauses that are vague
+("handles errors well"), untestable, or that only restate one example. For
+each clause ask: what wrong implementation still passes it? If one comes to
+mind, the clause is too weak (e.g. "output is sorted" passes `return []`;
+add "and is a permutation of the input").
+
+Write `{specDir}/<topic>.md` (default `docs/specs/`):
+
+```markdown
+# <Topic> spec
+status: draft
+
+- **<topic>#S1** — sort(xs) returns a list that is ordered and is a
+  permutation of xs.
+  - Example: [3,1,2] → [1,2,3]
+```
+
+Confirm the clauses with **AskUserQuestion** (approve / revise). On approval
+set `status: approved`. From then on the spec guard in @proving applies: no
+agent edits a clause without the user's sign-off. Reference the spec file from
+the design doc.
+
 ## Step 6: Save Design
 
 Write to `docs/designs/YYYY-MM-DD-<topic>.md`, including:
@@ -146,4 +173,5 @@ ec_add:
 
 > "Design saved to `docs/designs/YYYY-MM-DD-<topic>.md`. Ready to create the implementation plan?"
 
-If yes → **Use @writing-plans** (all tasks follow **@tdd** red-green-refactor).
+If yes → **Use @writing-plans** (tasks that implement an approved spec clause
+follow **@proving**; the rest follow **@tdd** red-green-refactor).

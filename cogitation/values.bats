@@ -12,3 +12,10 @@
   [[ "$output" == *"HARD"* ]]   # memory is the hard line
   [[ "$output" == *"advocate-then-yield"* ]]
 }
+
+@test "prove-before-claiming is served by proving and names the every-input guarantee" {
+  run cat cogitation/values.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'`tdd`, `proving`, `verifying`'* ]]
+  [[ "$output" == *"every input"* ]]
+}

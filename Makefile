@@ -1,4 +1,4 @@
-.PHONY: build test lint docker kind-up kind-down helm-deps helm-install helm-uninstall helm-template port-forward
+.PHONY: build test prove lint docker kind-up kind-down helm-deps helm-install helm-uninstall helm-template port-forward
 
 # Go build
 build:
@@ -8,6 +8,10 @@ build:
 
 test:
 	CGO_ENABLED=1 go test ./...
+
+# Formal proofs (needs dafny + z3 4.12.1; see docs/specs/)
+prove:
+	dafny verify --resource-limit 20e6 proofs/ratelimit/RateLimit.dfy
 
 lint:
 	helm lint charts/engram-cogitator

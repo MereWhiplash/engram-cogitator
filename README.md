@@ -124,6 +124,7 @@ These are invoked automatically by Claude based on context:
 |-------|----------------|
 | `onboard` | Start of session - loads project context from EC |
 | `tdd` | Writing tests and implementation |
+| `proving` | Spec-driven formal verification (opt-in via `proofs` in `.cogitation/config.json`) |
 | `debugging` | Investigating bugs or test failures |
 | `remember` | When you say "remember this" or make key decisions |
 | `config` | Updating project test/build/lint commands |

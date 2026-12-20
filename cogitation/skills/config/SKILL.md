@@ -125,6 +125,9 @@ A version-controlled, per-repo file. All keys optional; omitted = off. To change
   "review":   { "defaultTier": "inline" },     // inline (Tier 0) | subagent (Tier 1)
   "codex":    { "enabled": false },             // Tier 2 codex-review (needs codex on PATH)
   "graphify": { "enabled": false, "strict": true, "outDir": "graphify-out" },
+  "proofs":   { "enabled": false, "tool": "dafny",   // opt-in formal verification
+                "checkCommand": "dafny verify src/**/*.dfy",
+                "specDir": "docs/specs" },
   "workflow": {
     "customized": true,                         // the silent setup gate (suppresses the nudge)
     "skills": {
@@ -137,6 +140,12 @@ A version-controlled, per-repo file. All keys optional; omitted = off. To change
 
 - **`graphify.enabled`** — when `true`, `onboard`/`brainstorming` MUST run graphify structural recon (`graphify update .` builds the AST graph with no model/API key; then `graphify query`). When `false`/absent, graphify is never used.
 - **`codex.enabled`** — when `true`, the review ladder may escalate to `@codex-review` (docs) / `/codex:adversarial-review` (code). When `false`, stay at Tier 0/1.
+- **`proofs.enabled`** — when `true`, units with an approved spec clause route
+  to `@proving` instead of `@tdd`, and the design skills produce spec clauses
+  in `specDir` (default `docs/specs`). `tool` selects the escape-hatch preset in
+  `@proving`; `checkCommand` is what actually runs (exit 0 = accepted).
+  `escapePatterns` (array of literal strings) overrides the tool preset; omit it
+  to use the preset. When `false`/absent, `@tdd` handles everything as before.
 - **`review.defaultTier`** — default review tier for `executing-plans`.
 - **`workflow`** — the customization manifest, **deltas only**: it stores what
   the user changed, never a copy of the defaults, so plugin updates flow
