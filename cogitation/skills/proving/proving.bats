@@ -36,3 +36,14 @@
   [[ "$output" == *"--allow-warnings"* ]]
   [[ "$output" == *"load-bearing"* ]]       # escape scan is not optional
 }
+
+@test "proving skill covers spec strength and proof hygiene" {
+  run cat cogitation/skills/proving/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"mutant"* ]]              # mutate code, spec must notice
+  [[ "$output" == *"One property per lemma"* ]]
+  [[ "$output" == *"opaque"* ]]
+  [[ "$output" == *"--resource-limit"* ]]    # deterministic, not time-based
+  [[ "$output" == *"--isolate-assertions"* ]]
+  [[ "$output" == *"three repair"* ]]        # stop thrashing
+}

@@ -126,7 +126,10 @@ Skip unless `.cogitation/config.json` has `proofs.enabled: true`.
 
 For each provable unit in the design (pure logic, not I/O), draft properties
 that must hold **for every input**. Push back on clauses that are vague
-("handles errors well"), untestable, or that only restate one example.
+("handles errors well"), untestable, or that only restate one example. For
+each clause ask: what wrong implementation still passes it? If one comes to
+mind, the clause is too weak (e.g. "output is sorted" passes `return []`;
+add "and is a permutation of the input").
 
 Write `{specDir}/<topic>.md` (default `docs/specs/`):
 

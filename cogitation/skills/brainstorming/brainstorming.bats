@@ -11,3 +11,9 @@
   [[ "$output" == *"status: approved"* ]]
   [[ "$output" == *"@proving"* ]]            # handoff mentions proving
 }
+
+@test "brainstorming asks what wrong implementation still passes a clause" {
+  run cat cogitation/skills/brainstorming/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"wrong implementation"* ]]
+}

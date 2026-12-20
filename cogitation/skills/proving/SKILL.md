@@ -40,7 +40,7 @@ approved clause means this unit is not provable yet: get one via the spec step
 ## The Cycle
 
 ```
-STATE → RED → PROVE → GREEN → SPEC TESTS → REFACTOR
+STATE → RED → PROVE → GREEN → SPEC TESTS → MUTATE → REFACTOR
 ```
 
 ### STATE: Formal statement
@@ -94,9 +94,36 @@ are not there to prove correctness (the checker did that). Each spec test is a
 cheap check that the clause says what the human intended. A spec test that
 fails while the checker passes means the spec is wrong: go to the spec guard.
 
+### MUTATE: Check the spec is strong, not just true
+
+A proof only shows the code meets the spec. The common failure is a spec that
+is true but loose (checks types, ranges or one special case). Break the code
+2–3 small ways (off-by-one, drop an element, return the input unchanged) and
+run the checker. Each mutant must fail. A surviving mutant means the spec is
+weak: go to the spec guard. (Occasionally a mutant is equivalent to the
+original; note it and move on.) Revert the mutants.
+
 ### REFACTOR
 
 Clean up code and proof. Checker stays green, escapes stay at zero.
+
+## Proof Hygiene
+
+- **One property per lemma.** Prefer explicit lemmas over piling up
+  postconditions or relying on the solver to find facts.
+- **Keep the solver's context small.** Hide bodies it doesn't need (Dafny:
+  `opaque function`, `reveal` where used). Big contexts are the main source of
+  slow and flaky proofs.
+- **Split, don't raise limits.** A proof that needs a bigger limit wants
+  smaller lemmas. Put a deterministic `--resource-limit` in `checkCommand`
+  rather than relying on time limits, so brittleness fails in CI, not later.
+- **Diagnose before guessing.** Dafny: `--isolate-assertions` and
+  `--filter-position` to find the expensive goal; `measure-complexity` for
+  flakiness. Use `--standard-libraries` lemmas (nonlinear, bitwise) before
+  writing your own.
+- **Repair from the exact error.** Feed the checker's message back verbatim.
+  Most fixes land in the first few tries: after three repair attempts on the
+  same goal, stop and report instead of thrashing.
 
 ## When Stuck
 

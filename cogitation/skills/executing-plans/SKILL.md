@@ -114,7 +114,7 @@ For each task, follow **@tdd**:
 7. Mark `completed`, then move straight to the next task
 
 Tasks marked `@proving` follow **@proving** instead (STATE → RED → PROVE →
-GREEN → SPEC TESTS → REFACTOR). Never edit an approved spec while executing.
+GREEN → SPEC TESTS → MUTATE → REFACTOR). Never edit an approved spec while executing.
 
 ### Subagent-Driven Execution
 
