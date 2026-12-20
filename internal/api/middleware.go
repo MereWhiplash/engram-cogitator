@@ -148,17 +148,28 @@ type visitor struct {
 	lastSeen time.Time
 }
 
-// NewRateLimiter creates a new rate limiter
+// NewRateLimiter creates a new rate limiter. A rate below 1 is clamped to 1
+// (ratelimit#S3); the decision logic already behaved that way.
 func NewRateLimiter(rate int, window time.Duration) *RateLimiter {
-	rl := &RateLimiter{
+	rl := newRateLimiter(rate, window)
+	// Cleanup old entries periodically
+	go rl.cleanup()
+	return rl
+}
+
+// newRateLimiter builds a limiter without the cleanup goroutine. Tests that
+// inject timestamps use it, since cleanup reads the real clock. Cleanup never
+// changes a decision (PruneIsInvisible in proofs/ratelimit/RateLimit.dfy).
+func newRateLimiter(rate int, window time.Duration) *RateLimiter {
+	if rate < 1 {
+		rate = 1
+	}
+	return &RateLimiter{
 		visitors: make(map[string]*visitor),
 		rate:     rate,
 		window:   window,
 		stop:     make(chan struct{}),
 	}
-	// Cleanup old entries periodically
-	go rl.cleanup()
-	return rl
 }
 
 // Stop stops the cleanup goroutine. Safe to call multiple times.
@@ -187,19 +198,25 @@ func (rl *RateLimiter) cleanup() {
 
 // Allow checks if a request from the given IP is allowed
 func (rl *RateLimiter) Allow(ip string) bool {
+	return rl.allowAt(ip, time.Now())
+}
+
+// allowAt is the decision logic with an injected clock.
+// Spec: docs/specs/ratelimit.md. Model and proof: proofs/ratelimit/RateLimit.dfy (Step).
+func (rl *RateLimiter) allowAt(ip string, now time.Time) bool {
 	rl.mu.Lock()
 	defer rl.mu.Unlock()
 
 	v, exists := rl.visitors[ip]
 	if !exists {
-		rl.visitors[ip] = &visitor{count: 1, lastSeen: time.Now()}
+		rl.visitors[ip] = &visitor{count: 1, lastSeen: now}
 		return true
 	}
 
 	// Reset if window has passed
-	if time.Since(v.lastSeen) > rl.window {
+	if now.Sub(v.lastSeen) > rl.window {
 		v.count = 1
-		v.lastSeen = time.Now()
+		v.lastSeen = now
 		return true
 	}
 
@@ -209,7 +226,7 @@ func (rl *RateLimiter) Allow(ip string) bool {
 	}
 
 	v.count++
-	v.lastSeen = time.Now()
+	v.lastSeen = now
 	return true
 }
 
