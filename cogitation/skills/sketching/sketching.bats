@@ -14,3 +14,11 @@
   [[ "$output" == *"escalate"* ]]              # one-way door → brainstorming
   [[ "$output" == *"ec_add"* ]]                # persists decisions
 }
+
+@test "sketching adds spec clauses when proofs are enabled" {
+  run cat cogitation/skills/sketching/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"proofs.enabled"* ]]
+  [[ "$output" == *"@proving"* ]]
+  [[ "$output" == *"docs/specs/"* ]]
+}
