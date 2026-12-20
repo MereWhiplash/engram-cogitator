@@ -96,11 +96,42 @@ git add . && git commit -m "feat: add specific feature"
 \`\`\`
 ```
 
+### Proving Task Structure (only if `proofs.enabled`)
+
+Use for tasks that implement an approved spec clause (see `@proving`):
+
+```markdown
+### Task N: [Component Name] @proving
+
+**Spec:** docs/specs/<topic>.md#S1
+**Files:**
+- Create/Modify: `exact/path/to/code`
+- Proof: `exact/path/to/proof`
+- Spec test: `tests/path/to/spec_test`
+
+**Step 1: State** the formal statement, tagged `spec: <topic>#S1`, no body or proof
+
+**Step 2: Run check, verify it fails**
+\`\`\`bash
+{checkCommand}
+\`\`\`
+Expected: FAIL (missing proof). Passing means the statement is vacuous.
+
+**Step 3: Code + proof**
+
+**Step 4: Run check + escape scan** @verifying
+Expected: checker exit 0, zero escapes
+
+**Step 5: Spec tests** (2–3 examples) with `{test_command}`, expected PASS
+
+**Step 6: Commit**
+```
+
 ## Principles
 
 - **Exact file paths** - No ambiguity
 - **Complete code** - Not "add validation here"
-- **TDD every task** - Test → Fail → Implement → Pass → Commit
+- **TDD or proof every task** - Test/State → Fail → Implement → Pass → Commit
 - **Frequent commits** - One per task
 - **DRY/YAGNI** - Don't over-engineer
 
