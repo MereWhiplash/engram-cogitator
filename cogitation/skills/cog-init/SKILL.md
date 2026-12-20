@@ -165,6 +165,9 @@ then write the `proofs` block to `.cogitation/config.json` (see @config):
 ```
 
 The prover toolchain is the project's responsibility; cogitation installs nothing.
+Known setup gotcha: `dotnet tool install --global dafny` ships without a
+solver; Dafny 4.x needs Z3 4.12.1 on PATH (`pip install z3-solver==4.12.1.0`).
+Run `{checkCommand}` once before saving to confirm the toolchain works.
 
 ## Step 7: Store Configuration
 

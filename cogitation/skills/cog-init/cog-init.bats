@@ -16,3 +16,9 @@
   [[ "$output" == *"docs/specs"* ]]
   [[ "$output" == *"checkCommand"* ]]
 }
+
+@test "cog-init notes the dafny solver dependency" {
+  run cat cogitation/skills/cog-init/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"z3-solver==4.12.1.0"* ]]
+}

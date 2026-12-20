@@ -29,3 +29,10 @@
   [[ "$output" == *"{:verify false}"* ]]
   [[ "$output" == *"trusted"* ]]
 }
+
+@test "proving skill warns that dafny RED depends on warnings-as-errors" {
+  run cat cogitation/skills/proving/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"--allow-warnings"* ]]
+  [[ "$output" == *"load-bearing"* ]]       # escape scan is not optional
+}

@@ -59,6 +59,10 @@ It must fail because the proof or body is missing. **If it passes, the
 statement is vacuous** (e.g. `ensures true`, an unsatisfiable precondition).
 Fix the statement, and check it still matches the clause.
 
+**Dafny:** a bodyless method is only a *warning*; RED fails because Dafny treats
+warnings as errors by default. Never put `--allow-warnings` in `checkCommand`,
+or RED silently stops working (and `assume` stops being flagged).
+
 ### PROVE: Code plus proof
 
 Write the simplest code and the proof that it meets the statement. Search EC
@@ -72,7 +76,9 @@ grep -rnF -e '<pattern1>' -e '<pattern2>' <proof files>
 ```
 
 Both must hold: the checker exits 0, and the escape scan finds nothing. An
-escape hatch is a failure even when the checker is green.
+escape hatch is a failure even when the checker is green. The scan is
+load-bearing, not a nicety: a bug hidden behind `assume` verifies cleanly
+under a lenient checker flag, and only the scan catches it.
 
 | Tool | Escape preset |
 |---|---|
