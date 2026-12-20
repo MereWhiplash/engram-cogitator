@@ -79,6 +79,13 @@ Task tool (general-purpose):
     - Architecture: sound decisions, security, integrates cleanly with surrounding code
     - Testing: tests assert real behavior (not mocks); edge cases; all passing
 
+    ## Proofs (only if the diff touches docs/specs/ or proof files)
+    - Any change to an approved clause in docs/specs/ without a recorded approval
+      (an `amended:` date plus an EC decision) is a **blocking** (Critical) finding.
+    - Run the escape-hatch scan from @proving over changed proof files; any hit is blocking.
+    - Review the spec for intent: does it say what the plan meant? Don't review
+      proof internals; the checker did that.
+
     ## Calibration
     Categorize by ACTUAL severity — not everything is Critical. Only flag issues that
     would cause real problems during implementation or in production. Skip style,

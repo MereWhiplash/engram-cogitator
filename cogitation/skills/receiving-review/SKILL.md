@@ -56,7 +56,9 @@ Is the suggestion sound? Consider:
 
 ### 6. Implement @tdd
 
-One item at a time. Test each fix (`@verifying`).
+One item at a time. Test each fix (`@verifying`). For proven units use
+`@proving`; a suggestion that changes a spec clause goes through its spec guard
+(the user approves the amendment), never straight into the code.
 
 ## When to Push Back
 
