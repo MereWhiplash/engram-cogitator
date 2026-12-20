@@ -23,3 +23,11 @@
   [[ "$output" == *"escalate"* ]]         # mid-flight re-size
   [[ "$output" != *"too simple to need a design"* ]]  # old red flag deleted
 }
+
+@test "dispatcher routes approved-spec work to proving and lists it as rigid" {
+  run cat cogitation/skills/using-cogitation/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"**proving**"* ]]
+  [[ "$output" == *"Rigid** (tdd, proving, debugging, verifying)"* ]]
+  [[ "$output" == *"tweak the spec"* ]]      # new red flag
+}

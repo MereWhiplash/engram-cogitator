@@ -53,7 +53,7 @@ sizing → brainstorming → writing-plans → executing-plans → finishing-bra
    │          (FULL)
    └→ sketching (MEDIUM) · tdd/debugging (SMALL) · just do it (TRIVIAL)
                                       │
-                  @tdd ·@debugging ·@verifying ·review ladder
+           @tdd ·@proving ·@debugging ·@verifying ·review ladder
 ```
 
 Pick the entry point by intent:
@@ -64,6 +64,7 @@ Pick the entry point by intent:
 | Turn an approved design into tasks | **writing-plans** |
 | Implement an existing plan | **executing-plans** (continuous TDD) |
 | Write any code | **tdd** (red → green → refactor) |
+| Write code for a unit with an approved spec clause (proofs enabled) | **proving** (spec → failing check → proof) |
 | Chase a bug | **debugging** |
 | Claim something is done | **verifying** |
 | Get review on a diff | **requesting-review** (Tier 1) → `@receiving-review` |
@@ -100,8 +101,9 @@ If `.cogitation/config.json` has `graphify.enabled: true`, structural code quest
 | "It's *still* small" (as scope grows) | Growth is a re-size. Announce it and escalate. |
 | "I remember this skill" | Skills evolve — invoke the current version. |
 | "No production code without a failing test… but just this once" | No. @tdd is rigid. |
+| "I'll tweak the spec so the proof goes through" | That's a spec change. Stop and ask the user. |
 
 ## Skill Types
 
-**Rigid** (tdd, debugging, verifying): follow exactly — don't adapt away the discipline.
+**Rigid** (tdd, proving, debugging, verifying): follow exactly — don't adapt away the discipline.
 **Flexible** (patterns, onboarding): adapt principles to context. The skill says which it is.
