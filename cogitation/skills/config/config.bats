@@ -9,3 +9,13 @@
   [[ "$output" == *"rigidity"* ]]
   [[ "$output" == *"customised"* || "$output" == *"customising"* ]]
 }
+
+@test "config skill documents the proofs block" {
+  run cat cogitation/skills/config/SKILL.md
+  [ "$status" -eq 0 ]
+  [[ "$output" == *'"proofs"'* ]]
+  [[ "$output" == *"checkCommand"* ]]
+  [[ "$output" == *"specDir"* ]]
+  [[ "$output" == *"escapePatterns"* ]]
+  [[ "$output" == *"proofs.enabled"* ]]
+}
